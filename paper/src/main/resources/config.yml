@@ -1,0 +1,78 @@
+# ┌──────────────────────────────────────────────────────────────┐
+# │ Doorman: Discord-powered whitelist                           │
+# │ Docs: https://github.com/Nicompter/doorman                   │
+# └──────────────────────────────────────────────────────────────┘
+
+# Language of all messages: en or de. Texts live in plugins/Doorman/lang/<language>.yml
+language: en
+
+access:
+  # Length of the code players type into Discord (4 to 12).
+  code-length: 6
+  # How long a code can be used before the player needs a new one by rejoining.
+  code-valid-minutes: 30
+  # How many Minecraft accounts one Discord user may link. 0 = no limit.
+  max-accounts-per-discord: 1
+  # Server operators always get in.
+  allow-operators: true
+  # Players on the vanilla whitelist (whitelist.json) always get in.
+  respect-vanilla-whitelist: true
+  # Add approved players to the vanilla whitelist and remove revoked ones.
+  # Keep this on if "white-list=true" is set in server.properties.
+  sync-vanilla-whitelist: true
+  # If the database cannot be reached: false = keep everyone out (safe), true = let everyone in.
+  allow-on-error: false
+
+discord:
+  enabled: true
+  # Bot token from https://discord.com/developers/applications (Bot → Reset Token).
+  # Never share it. You can also set the environment variable DOORMAN_DISCORD_TOKEN instead.
+  token: ""
+  # Right-click your server → Copy Server ID (turn on Developer Mode in Discord settings first).
+  guild-id: ""
+  # Channel where moderators see applications with Approve/Deny buttons.
+  review-channel-id: ""
+  # Roles that may approve and deny. Members with "Manage Server" always can.
+  reviewer-role-ids: []
+  # Role given to approved players. Leave empty for none.
+  member-role-id: ""
+  # Invite link shown to players in the kick message.
+  invite-link: "https://discord.gg/your-invite"
+  # Revoke access when a player leaves the Discord server.
+  # Needs the "Server Members Intent" switched on for your bot in the developer portal.
+  remove-on-leave: true
+  # Tell applicants the decision by direct message.
+  dm-applicant: true
+  # Application form shown after /apply. At most 5 questions; an empty list skips the form.
+  # label: max 45 characters. style: short or paragraph.
+  questions:
+    - id: age
+      label: "How old are you?"
+      placeholder: "e.g. 17"
+      style: short
+      required: true
+      max-length: 3
+    - id: why
+      label: "Why do you want to join?"
+      placeholder: "A few sentences are enough."
+      style: paragraph
+      required: true
+      max-length: 500
+    - id: referral
+      label: "How did you find us?"
+      placeholder: "A friend, a server list, …"
+      style: short
+      required: false
+      max-length: 100
+
+storage:
+  # sqlite (a file in plugins/Doorman, nothing to set up) or mysql (also MariaDB).
+  type: sqlite
+  table-prefix: "doorman_"
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    username: root
+    password: ""
+    pool-size: 4

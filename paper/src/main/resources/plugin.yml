@@ -1,0 +1,24 @@
+name: Doorman
+version: '${version}'
+main: io.github.nicompter.doorman.paper.DoormanPlugin
+api-version: '26.1'
+folia-supported: true
+description: Discord-powered whitelist with join requests and one-click approval.
+authors: [Nicompter]
+website: https://github.com/Nicompter/doorman
+
+# Downloaded by Paper on first start. The SQLite and MySQL drivers ship with Paper itself.
+libraries:
+  - net.dv8tion:JDA:${jda}
+  - com.zaxxer:HikariCP:${hikari}
+
+commands:
+  doorman:
+    description: Manage Doorman access requests and members.
+    usage: /doorman help
+    permission: doorman.admin
+
+permissions:
+  doorman.admin:
+    description: Use all /doorman commands.
+    default: op

@@ -1,0 +1,82 @@
+# MiniMessage formatting for in-game texts: https://docs.advntr.dev/minimessage/format
+# Discord texts use Discord markdown. Placeholders look like {player}.
+
+kick:
+  needs-application: |-
+    <gold><bold>You are not on the whitelist yet</bold></gold>
+
+    <gray>1.</gray> Join our Discord: <aqua>{invite}</aqua>
+    <gray>2.</gray> Type <white>/apply {code}</white>
+
+    <gray>Your code is valid for {minutes} minutes.</gray>
+  pending-review: |-
+    <yellow><bold>Your application is being reviewed</bold></yellow>
+
+    <gray>You will get a message on Discord as soon as a moderator decides.</gray>
+  error: "<red>Doorman could not check your access. Please try again in a minute.</red>"
+  revoked: "<red>Your access to this server was removed.</red>"
+
+command:
+  usage: |-
+    <gold>Doorman</gold> <gray>{version}</gray>
+    <yellow>/doorman pending</yellow> <gray>– applications waiting for review</gray>
+    <yellow>/doorman approve <player></yellow> <gray>– let a player in</gray>
+    <yellow>/doorman deny <player> [reason]</yellow> <gray>– turn a request down</gray>
+    <yellow>/doorman revoke <player></yellow> <gray>– remove a member</gray>
+    <yellow>/doorman info <player></yellow> <gray>– show a player's status</gray>
+    <yellow>/doorman reload</yellow> <gray>– reload texts and settings</gray>
+  pending-header: "<gold>{count} application(s) waiting:</gold>"
+  pending-entry: "<gray>#{id}</gray> <white>{player}</white> <gray>– Discord {discord}, {age} ago</gray>"
+  pending-none: "<green>No applications waiting.</green>"
+  approved: "<green>{player} may join now.</green>"
+  denied: "<yellow>The request of {player} was denied.</yellow>"
+  not-found: "<red>{player} has no open request. They need to try to join first.</red>"
+  already-decided: "<red>The request of {player} was already decided ({status}).</red>"
+  revoked: "<yellow>{player} no longer has access.</yellow>"
+  not-member: "<red>{player} is not a member.</red>"
+  info-member: "<green>{player} is a member</green> <gray>since {date}, approved by {by}, Discord {discord}</gray>"
+  info-request: "<yellow>{player} has an open request</yellow> <gray>(#{id}, {status}, code {code})</gray>"
+  info-none: "<gray>{player} is neither a member nor has an open request.</gray>"
+  reloaded: "<green>Doorman reloaded.</green> <gray>Database and Discord changes need a restart.</gray>"
+  error: "<red>Something went wrong, see the console.</red>"
+
+discord:
+  command:
+    description: "Apply for the Minecraft server with the code shown when you tried to join"
+    option-code: "The code from the Minecraft kick screen"
+  form:
+    title: "Server application"
+  apply:
+    submitted: "✅ Thanks! Your application for **{player}** was sent to the moderators. You will get a message here when they decide."
+    unknown-code: "❌ That code does not exist. Join the Minecraft server to get your code, then try again."
+    expired: "⌛ That code has expired. Join the Minecraft server again to get a new one."
+    already-used: "ℹ️ This code was already used for **{player}**."
+    account-limit: "❌ You already linked {limit} Minecraft account(s), which is the limit on this server."
+    already-member: "ℹ️ **{player}** can already join the server."
+  review:
+    title: "Application: {player}"
+    player: "Minecraft"
+    discord: "Discord"
+    status: "Status"
+    status-pending: "⏳ Waiting for review"
+    status-approved: "✅ Approved by {reviewer}"
+    status-denied: "❌ Denied by {reviewer}"
+    reason: "Reason"
+    footer: "Request #{id} · Code {code}"
+    button-approve: "Approve"
+    button-deny: "Deny"
+    done-approved: "✅ **{player}** can join now."
+    done-denied: "❌ The application of **{player}** was denied."
+    not-found: "This application no longer exists."
+    already-decided: "This application of **{player}** was already decided ({status})."
+    not-allowed: "You are not allowed to review applications."
+  deny:
+    title: "Deny application"
+    reason-label: "Reason (sent to the applicant)"
+    reason-placeholder: "Optional"
+  dm:
+    approved: "🎉 Your application for **{player}** was approved. Have fun on the server!"
+    denied: "Your application for **{player}** was denied.\nReason: {reason}"
+    no-reason: "No reason given."
+    revoked: "Your access to the Minecraft server for **{player}** was removed."
+  error: "Something went wrong. Please try again later."

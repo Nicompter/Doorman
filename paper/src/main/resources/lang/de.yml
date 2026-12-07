@@ -1,0 +1,82 @@
+# MiniMessage-Formatierung für Texte im Spiel: https://docs.advntr.dev/minimessage/format
+# Discord-Texte nutzen Discord-Markdown. Platzhalter sehen so aus: {player}.
+
+kick:
+  needs-application: |-
+    <gold><bold>Du stehst noch nicht auf der Whitelist</bold></gold>
+
+    <gray>1.</gray> Komm auf unseren Discord: <aqua>{invite}</aqua>
+    <gray>2.</gray> Schreib dort <white>/apply {code}</white>
+
+    <gray>Dein Code ist {minutes} Minuten gültig.</gray>
+  pending-review: |-
+    <yellow><bold>Deine Bewerbung wird geprüft</bold></yellow>
+
+    <gray>Du bekommst auf Discord eine Nachricht, sobald ein Moderator entschieden hat.</gray>
+  error: "<red>Doorman konnte deinen Zugang nicht prüfen. Versuch es in einer Minute noch einmal.</red>"
+  revoked: "<red>Dein Zugang zu diesem Server wurde entfernt.</red>"
+
+command:
+  usage: |-
+    <gold>Doorman</gold> <gray>{version}</gray>
+    <yellow>/doorman pending</yellow> <gray>– Bewerbungen, die auf Prüfung warten</gray>
+    <yellow>/doorman approve <Spieler></yellow> <gray>– Spieler reinlassen</gray>
+    <yellow>/doorman deny <Spieler> [Grund]</yellow> <gray>– Anfrage ablehnen</gray>
+    <yellow>/doorman revoke <Spieler></yellow> <gray>– Mitglied entfernen</gray>
+    <yellow>/doorman info <Spieler></yellow> <gray>– Status eines Spielers</gray>
+    <yellow>/doorman reload</yellow> <gray>– Texte und Einstellungen neu laden</gray>
+  pending-header: "<gold>{count} Bewerbung(en) warten:</gold>"
+  pending-entry: "<gray>#{id}</gray> <white>{player}</white> <gray>– Discord {discord}, vor {age}</gray>"
+  pending-none: "<green>Keine offenen Bewerbungen.</green>"
+  approved: "<green>{player} darf jetzt joinen.</green>"
+  denied: "<yellow>Die Anfrage von {player} wurde abgelehnt.</yellow>"
+  not-found: "<red>{player} hat keine offene Anfrage. Der Spieler muss zuerst versuchen zu joinen.</red>"
+  already-decided: "<red>Über die Anfrage von {player} wurde schon entschieden ({status}).</red>"
+  revoked: "<yellow>{player} hat keinen Zugang mehr.</yellow>"
+  not-member: "<red>{player} ist kein Mitglied.</red>"
+  info-member: "<green>{player} ist Mitglied</green> <gray>seit {date}, freigegeben von {by}, Discord {discord}</gray>"
+  info-request: "<yellow>{player} hat eine offene Anfrage</yellow> <gray>(#{id}, {status}, Code {code})</gray>"
+  info-none: "<gray>{player} ist weder Mitglied noch hat er eine offene Anfrage.</gray>"
+  reloaded: "<green>Doorman neu geladen.</green> <gray>Änderungen an Datenbank und Discord brauchen einen Neustart.</gray>"
+  error: "<red>Etwas ist schiefgelaufen, siehe Konsole.</red>"
+
+discord:
+  command:
+    description: "Bewirb dich für den Minecraft-Server mit dem Code vom Join-Versuch"
+    option-code: "Der Code aus dem Minecraft-Kick-Bildschirm"
+  form:
+    title: "Bewerbung für den Server"
+  apply:
+    submitted: "✅ Danke! Deine Bewerbung für **{player}** ist bei den Moderatoren. Du bekommst hier eine Nachricht, sobald entschieden ist."
+    unknown-code: "❌ Diesen Code gibt es nicht. Versuch auf den Minecraft-Server zu joinen, um deinen Code zu bekommen."
+    expired: "⌛ Der Code ist abgelaufen. Join noch einmal auf den Minecraft-Server, um einen neuen zu bekommen."
+    already-used: "ℹ️ Dieser Code wurde schon für **{player}** benutzt."
+    account-limit: "❌ Du hast schon {limit} Minecraft-Account(s) verknüpft, mehr erlaubt dieser Server nicht."
+    already-member: "ℹ️ **{player}** kann bereits auf den Server."
+  review:
+    title: "Bewerbung: {player}"
+    player: "Minecraft"
+    discord: "Discord"
+    status: "Status"
+    status-pending: "⏳ Wartet auf Prüfung"
+    status-approved: "✅ Angenommen von {reviewer}"
+    status-denied: "❌ Abgelehnt von {reviewer}"
+    reason: "Grund"
+    footer: "Anfrage #{id} · Code {code}"
+    button-approve: "Annehmen"
+    button-deny: "Ablehnen"
+    done-approved: "✅ **{player}** darf jetzt joinen."
+    done-denied: "❌ Die Bewerbung von **{player}** wurde abgelehnt."
+    not-found: "Diese Bewerbung gibt es nicht mehr."
+    already-decided: "Über die Bewerbung von **{player}** wurde schon entschieden ({status})."
+    not-allowed: "Du darfst keine Bewerbungen prüfen."
+  deny:
+    title: "Bewerbung ablehnen"
+    reason-label: "Grund (geht an den Bewerber)"
+    reason-placeholder: "Optional"
+  dm:
+    approved: "🎉 Deine Bewerbung für **{player}** wurde angenommen. Viel Spaß auf dem Server!"
+    denied: "Deine Bewerbung für **{player}** wurde abgelehnt.\nGrund: {reason}"
+    no-reason: "Kein Grund angegeben."
+    revoked: "Dein Zugang zum Minecraft-Server für **{player}** wurde entfernt."
+  error: "Etwas ist schiefgelaufen. Bitte versuch es später noch einmal."
