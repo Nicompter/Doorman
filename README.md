@@ -58,7 +58,7 @@ SQLite by default (a file in `plugins/Doorman`, nothing to set up). For several 
 
 ## Statistics
 
-Doorman sends anonymous usage statistics to [bStats](https://bstats.org) (number of servers, Minecraft versions, storage type and similar). Turn it off with `metrics: false` in `config.yml`, or for all plugins in `plugins/bStats/config.yml`.
+Doorman sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/Doorman/35940) (number of servers, Minecraft versions, storage type and similar). Turn it off with `metrics: false` in `config.yml`, or for all plugins in `plugins/bStats/config.yml`.
 
 ## Building
 

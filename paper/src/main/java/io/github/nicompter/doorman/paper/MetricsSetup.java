@@ -4,13 +4,13 @@ import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 
 /**
- * Anonymous usage statistics via bStats (https://bstats.org/plugin/bukkit/Doorman).
+ * Anonymous usage statistics via bStats.
  * Server owners can turn this off in plugins/bStats/config.yml or with metrics: false in Doorman's config.
  */
 final class MetricsSetup {
 
-    /** The plugin's id on bStats.org. 0 means "not registered yet": then nothing is sent. */
-    static final int BSTATS_ID = 0;
+    /** The plugin's id on bStats.org: https://bstats.org/plugin/bukkit/Doorman/35940 */
+    static final int BSTATS_ID = 35940;
 
     private MetricsSetup() {}
 
