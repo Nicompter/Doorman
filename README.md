@@ -70,8 +70,10 @@ The plugin jar is in `paper/build/libs/`. Needs JDK 25.
 
 ## Releasing
 
-1. Write the changes into a new GitHub release with a tag like `v0.2.0`. Mark it as a pre-release for a beta.
-2. Publish it. The **Release** workflow builds the plugin, attaches the jar to the release and uploads it to Modrinth with the release notes as changelog. It also updates the Modrinth description from `docs/modrinth/description.md`.
+1. Add a section `## 0.2.0` with the changes to `CHANGELOG.md` and commit it.
+2. Push a tag: `git tag v0.2.0 && git push origin v0.2.0`
+
+The **Release** workflow then builds the plugin, creates the GitHub release with the notes from `CHANGELOG.md`, attaches the jar and uploads it to Modrinth with the same notes as changelog. It also updates the Modrinth description from `docs/modrinth/description.md`. Versions below 1.0.0 and versions with a suffix such as `1.2.0-beta.1` are published as beta. Publishing a GitHub release by hand works too: then its text is the changelog.
 
 The workflow needs the repository secret `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). The Modrinth project is [doorman-nicompter](https://modrinth.com/project/doorman-nicompter); to upload to another one, set the repository variable `MODRINTH_PROJECT`.
 

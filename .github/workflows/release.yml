@@ -1,13 +1,22 @@
 name: Release
 
-# Publish a GitHub release with a tag like v0.1.0 and this workflow builds the
-# plugin, attaches the jar to the release and uploads it to Modrinth.
+# Two ways to release:
+#  - push a tag like v0.2.0: the workflow creates the GitHub release with the
+#    notes from CHANGELOG.md, then publishes it
+#  - publish a GitHub release by hand: its text is used as the changelog
+# Either way the jar is attached to the GitHub release and uploaded to Modrinth.
 on:
+  push:
+    tags: ['v*']
   release:
     types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -22,25 +31,54 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Read the version from the tag
-        id: version
+      - name: Work out version, channel and notes
+        id: meta
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           version="${TAG#v}"
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]]; then
             echo "Tag '$TAG' is not a version like v1.2.3" >&2
             exit 1
           fi
+          if [ "$EVENT" = "release" ]; then
+            printf '%s\n' "$RELEASE_BODY" > notes.md
+            [ "$RELEASE_PRERELEASE" = "true" ] && channel=beta || channel=release
+          else
+            # The section "## <version>" of CHANGELOG.md, without its heading.
+            awk -v v="$version" '$0 == "## " v {found=1; next} /^## / && found {exit} found' CHANGELOG.md > notes.md
+            if ! grep -q '[^[:space:]]' notes.md; then
+              echo "CHANGELOG.md has no section '## $version'" >&2
+              exit 1
+            fi
+            if [[ "$version" == 0.* || "$version" == *-* ]]; then channel=beta; else channel=release; fi
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
 
       - name: Build and test
-        run: ./gradlew build -PreleaseVersion=${{ steps.version.outputs.version }}
+        run: ./gradlew build -PreleaseVersion=${{ steps.meta.outputs.version }}
+
+      - name: Create the GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+        run: |
+          flags=()
+          [ "$CHANNEL" = "beta" ] && flags+=(--prerelease)
+          gh release create "$TAG" --title "Doorman $VERSION" --notes-file notes.md "${flags[@]}"
 
       - name: Attach the jar to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.meta.outputs.tag }}
         run: gh release upload "$TAG" paper/build/libs/Doorman-Paper-*.jar --clobber
 
       - name: Upload to Modrinth
@@ -48,7 +86,7 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           # Set a repository variable MODRINTH_PROJECT to upload to another Modrinth project.
           MODRINTH_PROJECT: ${{ vars.MODRINTH_PROJECT || 'doorman-nicompter' }}
-          # GitHub pre-releases become beta versions on Modrinth.
-          MODRINTH_VERSION_TYPE: ${{ github.event.release.prerelease && 'beta' || 'release' }}
-          MODRINTH_CHANGELOG: ${{ github.event.release.body }}
-        run: ./gradlew :paper:modrinth :paper:modrinthSyncBody -PreleaseVersion=${{ steps.version.outputs.version }}
+          MODRINTH_VERSION_TYPE: ${{ steps.meta.outputs.channel }}
+        run: |
+          export MODRINTH_CHANGELOG="$(cat notes.md)"
+          ./gradlew :paper:modrinth :paper:modrinthSyncBody -PreleaseVersion=${{ steps.meta.outputs.version }}
