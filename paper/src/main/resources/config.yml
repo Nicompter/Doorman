@@ -38,6 +38,8 @@ discord:
   member-role-id: ""
   # Invite link shown to players in the kick message.
   invite-link: "https://discord.gg/your-invite"
+  # Server address shown in the welcome message after approval, e.g. play.example.net. Leave empty to hide it.
+  server-address: ""
   # Revoke access when a player leaves the Discord server.
   # Needs the "Server Members Intent" switched on for your bot in the developer portal.
   remove-on-leave: true

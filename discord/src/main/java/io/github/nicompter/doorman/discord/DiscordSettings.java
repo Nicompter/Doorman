@@ -14,6 +14,7 @@ import java.util.Set;
  * @param removeOnLeave   revoke access when the player leaves the Discord server
  * @param dmApplicant     send the applicant a direct message with the decision
  * @param questions       application form, at most 5 questions (Discord limit)
+ * @param serverAddress   Minecraft server address shown in the approval message, empty for none
  */
 public record DiscordSettings(
         String token,
@@ -23,7 +24,8 @@ public record DiscordSettings(
         String memberRoleId,
         boolean removeOnLeave,
         boolean dmApplicant,
-        List<Question> questions
+        List<Question> questions,
+        String serverAddress
 ) {
     public static final int MAX_QUESTIONS = 5;
 
@@ -34,6 +36,7 @@ public record DiscordSettings(
         reviewerRoleIds = reviewerRoleIds == null ? Set.of() : Set.copyOf(reviewerRoleIds);
         memberRoleId = memberRoleId == null ? "" : memberRoleId.strip();
         questions = questions == null ? List.of() : List.copyOf(questions);
+        serverAddress = serverAddress == null ? "" : serverAddress.strip();
         if (questions.size() > MAX_QUESTIONS) {
             throw new IllegalArgumentException("Discord forms allow at most " + MAX_QUESTIONS + " questions, found " + questions.size());
         }

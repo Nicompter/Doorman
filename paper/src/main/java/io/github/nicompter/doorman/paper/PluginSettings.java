@@ -53,7 +53,8 @@ record PluginSettings(
                 idString(c, "discord.member-role-id"),
                 c.getBoolean("discord.remove-on-leave", true),
                 c.getBoolean("discord.dm-applicant", true),
-                questions(c));
+                questions(c),
+                c.getString("discord.server-address", ""));
 
         Storage storage = new Storage(
                 c.getString("storage.type", "sqlite").strip().toLowerCase(Locale.ROOT),

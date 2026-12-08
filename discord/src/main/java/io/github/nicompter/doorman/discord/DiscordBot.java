@@ -8,6 +8,7 @@ import io.github.nicompter.doorman.core.model.Member;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Guild;
+import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.Role;
 import net.dv8tion.jda.api.entities.UserSnowflake;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
@@ -17,7 +18,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.logging.Level;
@@ -35,6 +35,7 @@ public final class DiscordBot {
     private final Executor executor;
     private final Logger logger;
     private final ReviewMessages reviews;
+    private final DirectMessages directMessages;
     private final List<Runnable> unsubscribe = new ArrayList<>();
     private volatile JDA jda;
 
@@ -45,6 +46,7 @@ public final class DiscordBot {
         this.executor = Objects.requireNonNull(executor, "executor");
         this.logger = Objects.requireNonNull(logger, "logger");
         this.reviews = new ReviewMessages(texts, settings.questions());
+        this.directMessages = new DirectMessages(texts, settings.serverAddress());
     }
 
     /** Connects to Discord. Returns at once; the connection is made in the background. */
@@ -117,13 +119,12 @@ public final class DiscordBot {
                 logger.warning("Member role " + settings.memberRoleId() + " not found");
             }
         }
-        dm(request.discordId(), texts.get("discord.dm.approved", Map.of("player", request.playerName())));
+        dm(request.discordId(), directMessages.approved(request, guild));
     }
 
     private void onDenied(AccessRequest request) {
         updateReview(request, false);
-        String reason = request.reason() == null ? texts.get("discord.dm.no-reason") : request.reason();
-        dm(request.discordId(), texts.get("discord.dm.denied", Map.of("player", request.playerName(), "reason", reason)));
+        dm(request.discordId(), directMessages.denied(request, guild()));
     }
 
     private void onRevoked(Member member, String by) {
@@ -138,7 +139,7 @@ public final class DiscordBot {
             }
         }
         if (!InteractionListener.LEFT_DISCORD.equals(by)) {
-            dm(member.discordId(), texts.get("discord.dm.revoked", Map.of("player", member.playerName())));
+            dm(member.discordId(), directMessages.revoked(member, guild));
         }
     }
 
@@ -152,14 +153,14 @@ public final class DiscordBot {
                 .queue(null, error -> logger.log(Level.FINE, "Review message of request " + request.id() + " is gone", error));
     }
 
-    private void dm(String discordId, String text) {
+    private void dm(String discordId, MessageEmbed embed) {
         JDA current = jda;
         if (current == null || discordId == null || !settings.dmApplicant()) {
             return;
         }
         current.retrieveUserById(discordId)
                 .flatMap(user -> user.openPrivateChannel())
-                .flatMap(channel -> channel.sendMessage(text))
+                .flatMap(channel -> channel.sendMessageEmbeds(embed))
                 // Users can block DMs from server members; that is fine.
                 .queue(null, error -> logger.log(Level.FINE, "Could not DM " + discordId, error));
     }
