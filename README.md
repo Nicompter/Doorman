@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.png" width="128" height="128" alt="Doorman icon: an open door with warm light and a green check"></p>
+
 # Doorman
 
 **A Discord-powered whitelist for Paper and Folia.** Players who are not on the list get a short code when they try to join, apply with `/apply <code>` on your Discord server, and a moderator lets them in with one click.
