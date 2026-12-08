@@ -80,7 +80,13 @@ hangarPublish {
         changelog.set(providers.environmentVariable("MODRINTH_CHANGELOG").orElse("See https://github.com/Nicompter/doorman/releases"))
         platforms {
             register(io.papermc.hangarpublishplugin.model.Platforms.PAPER) {
-                jar.set(tasks.shadowJar.flatMap { it.archiveFile })
+                // -PhangarJar=path uploads an already built jar (e.g. from an earlier GitHub release).
+                val prebuilt = providers.gradleProperty("hangarJar")
+                if (prebuilt.isPresent) {
+                    jar.set(layout.projectDirectory.file(prebuilt.get()))
+                } else {
+                    jar.set(tasks.shadowJar.flatMap { it.archiveFile })
+                }
                 platformVersions.set(supportedMinecraftVersions)
             }
         }
