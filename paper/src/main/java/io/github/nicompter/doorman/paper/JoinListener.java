@@ -56,7 +56,8 @@ final class JoinListener implements Listener {
         switch (decision) {
             case JoinDecision.Allowed allowed -> plugin.sync().ensureWhitelisted(uuid);
             case JoinDecision.NeedsApplication needs -> {
-                long minutes = Math.max(1, Duration.between(Instant.now(), needs.expiresAt()).toMinutes());
+                long seconds = Duration.between(Instant.now(), needs.expiresAt()).toSeconds();
+                long minutes = Math.max(1, (seconds + 59) / 60); // round up: a fresh 30-minute code shows 30
                 event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_WHITELIST, texts.component("kick.needs-application", Map.of(
                         "code", needs.request().code(),
                         "invite", settings.inviteLink(),
