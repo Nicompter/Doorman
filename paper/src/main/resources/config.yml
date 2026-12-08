@@ -67,6 +67,10 @@ discord:
       required: false
       max-length: 100
 
+# Send anonymous usage statistics to bStats.org (server count, versions, storage type).
+# You can also turn bStats off for all plugins in plugins/bStats/config.yml.
+metrics: true
+
 storage:
   # sqlite (a file in plugins/Doorman, nothing to set up) or mysql (also MariaDB).
   type: sqlite

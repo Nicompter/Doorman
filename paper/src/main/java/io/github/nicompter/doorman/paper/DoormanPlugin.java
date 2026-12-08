@@ -26,6 +26,7 @@ public final class DoormanPlugin extends JavaPlugin {
     private DoormanService service;
     private ServerSync sync;
     private DiscordBot bot;
+    private org.bstats.bukkit.Metrics metrics;
 
     @Override
     public void onEnable() {
@@ -63,6 +64,7 @@ public final class DoormanPlugin extends JavaPlugin {
 
         startDiscord();
         warnAboutVanillaWhitelist();
+        metrics = MetricsSetup.start(this);
     }
 
     private void startDiscord() {
@@ -94,6 +96,10 @@ public final class DoormanPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (metrics != null) {
+            metrics.shutdown();
+            metrics = null;
+        }
         if (bot != null) {
             bot.stop();
             bot = null;
@@ -124,6 +130,10 @@ public final class DoormanPlugin extends JavaPlugin {
         settings = fresh;
         texts = YamlTexts.load(this, fresh.language());
         service.updateSettings(fresh.access());
+    }
+
+    boolean discordRunning() {
+        return bot != null;
     }
 
     PluginSettings settings() {

@@ -56,6 +56,10 @@ English and German are built in (`language: en` or `de`). All texts are in `plug
 
 SQLite by default (a file in `plugins/Doorman`, nothing to set up). For several servers sharing one whitelist, use MySQL or MariaDB (`storage.type: mysql`).
 
+## Statistics
+
+Doorman sends anonymous usage statistics to [bStats](https://bstats.org) (number of servers, Minecraft versions, storage type and similar). Turn it off with `metrics: false` in `config.yml`, or for all plugins in `plugins/bStats/config.yml`.
+
 ## Building
 
 ```bash

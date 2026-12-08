@@ -1,3 +1,7 @@
+plugins {
+    alias(libs.plugins.shadow)
+}
+
 // -PpaperVersion=... compiles against another Paper API build, e.g. the newest one in CI.
 val paperVersion = providers.gradleProperty("paperVersion")
 
@@ -11,6 +15,7 @@ dependencies {
     }
     compileOnly(libs.jda)
     compileOnly(libs.hikari)
+    implementation(libs.bstats.bukkit)
 }
 
 tasks.processResources {
@@ -23,11 +28,19 @@ tasks.processResources {
     filesMatching("plugin.yml") { expand(props) }
 }
 
-// One plugin jar: bundle our own modules, the big third-party libraries are
-// downloaded by Paper's library loader at startup.
-tasks.jar {
+// One plugin jar with our own modules and bStats. The big third-party libraries
+// (JDA, HikariCP) are downloaded by Paper's library loader at startup.
+tasks.shadowJar {
     archiveBaseName.set("Doorman-Paper")
-    dependsOn(":core:jar", ":discord:jar")
-    from(project(":core").sourceSets.main.get().output)
-    from(project(":discord").sourceSets.main.get().output)
+    archiveClassifier.set("")
+    // bStats must be relocated so it cannot clash with other plugins' copies.
+    relocate("org.bstats", "io.github.nicompter.doorman.paper.libs.bstats")
+}
+
+tasks.jar {
+    enabled = false
+}
+
+tasks.build {
+    dependsOn(tasks.shadowJar)
 }
