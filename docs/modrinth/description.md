@@ -40,6 +40,8 @@ New players get a code when they try to join, apply on your Discord server, and 
 4. Fill in `discord.token`, `discord.guild-id` and `discord.review-channel-id` in `plugins/Doorman/config.yml`.
 5. Restart. Done.
 
+Stuck somewhere? Ask on the [Doorman Discord](https://discord.com/invite/Z2mgRjB9CY).
+
 The full step-by-step guide is in the [README on GitHub](https://github.com/Nicompter/doorman#installation).
 
 ## Commands
@@ -64,5 +66,7 @@ Permission: `doorman.admin` (operators by default).
 
 ## Support
 
-Found a bug or have an idea? [Open an issue on GitHub](https://github.com/Nicompter/doorman/issues).
+- 💬 **Questions or need help setting up?** Join the [Doorman Discord](https://discord.com/invite/Z2mgRjB9CY).
+- 🐛 **Found a bug or have an idea?** [Open an issue on GitHub](https://github.com/Nicompter/doorman/issues).
+
 Doorman is open source under the MIT license.

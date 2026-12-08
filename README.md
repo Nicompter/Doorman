@@ -96,6 +96,10 @@ Everything that happens goes through the event bus in `core` (`CodeIssued`, `Req
 - **0.2** – Velocity support, in-game application via Minecraft's dialog windows, LuckPerms role sync
 - **0.3** – Event bridge: send any Doorman or server event to webhooks, Discord channels or HTTP
 
+## Support
+
+Questions or need help setting up? Join the [Doorman Discord](https://discord.com/invite/Z2mgRjB9CY). Bugs and ideas go to the [issue tracker](https://github.com/Nicompter/doorman/issues).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
