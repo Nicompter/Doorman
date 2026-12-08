@@ -5,8 +5,8 @@ kick:
   needs-application: |-
     <gold><bold>Du stehst noch nicht auf der Whitelist</bold></gold>
 
-    <gray>1.</gray> Komm auf unseren Discord: <aqua>{invite}</aqua>
-    <gray>2.</gray> Schreib dort <white>/apply {code}</white>
+    <gray>1.</gray> <gray>Komm auf unseren Discord:</gray> <aqua>{invite}</aqua>
+    <gray>2.</gray> <gray>Schreib dort</gray> <green><bold>/apply {code}</bold></green>
 
     <gray>Dein Code ist {minutes} Minuten gültig.</gray>
   pending-review: |-
