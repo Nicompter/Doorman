@@ -122,4 +122,5 @@ jobs:
           HANGAR_CHANNEL: ${{ steps.meta.outputs.channel == 'beta' && 'Snapshot' || 'Release' }}
         run: |
           export MODRINTH_CHANGELOG="$(cat notes.md)"
-          ./gradlew :paper:publishAllPublicationsToHangar :paper:syncAllPagesToHangar -PreleaseVersion=${{ steps.meta.outputs.version }}
+          ./gradlew :paper:publishAllPublicationsToHangar -PreleaseVersion=${{ steps.meta.outputs.version }}
+          scripts/hangar-sync-page.sh

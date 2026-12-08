@@ -68,7 +68,8 @@ modrinth {
     syncBodyFrom.set(provider { rootProject.file("docs/modrinth/description.md").readText() })
 }
 
-// Upload to Hangar: ./gradlew :paper:publishAllPublicationsToHangar :paper:syncAllPagesToHangar
+// Upload to Hangar: ./gradlew :paper:publishAllPublicationsToHangar
+// (the project page is updated by scripts/hangar-sync-page.sh)
 // Run by .github/workflows/release.yml together with the Modrinth upload.
 hangarPublish {
     publications.register("plugin") {
@@ -89,17 +90,6 @@ hangarPublish {
                 }
                 platformVersions.set(supportedMinecraftVersions)
             }
-        }
-        // The main page on Hangar: the same description as on Modrinth, plus a note on AI use.
-        pages {
-            resourcePage(provider {
-                rootProject.file("docs/modrinth/description.md").readText() + """
-
-## Made with AI assistance
-
-Doorman was developed with the help of an AI assistant (Claude).
-"""
-            })
         }
     }
 }

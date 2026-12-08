@@ -1,6 +1,6 @@
 name: Publish to Hangar
 
-# Uploads the jar of an existing GitHub release to Hangar, e.g. for a release
+# Uploads the jar of an existing GitHub release to Hangar and updates the project page, e.g. for a release
 # made before Hangar was set up or when Hangar was down during the release.
 # Start it under Actions → Publish to Hangar → Run workflow.
 on:
@@ -9,6 +9,10 @@ on:
       tag:
         description: 'Release tag, e.g. v0.1.0'
         required: true
+      upload_version:
+        description: 'Upload the version (turn off to only update the project page)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -48,12 +52,19 @@ jobs:
           echo "channel=$channel" >> "$GITHUB_OUTPUT"
 
       - name: Upload to Hangar
+        if: inputs.upload_version
         env:
           HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
           HANGAR_PROJECT: ${{ vars.HANGAR_PROJECT || 'Doorman' }}
           HANGAR_CHANNEL: ${{ steps.meta.outputs.channel }}
         run: |
           export MODRINTH_CHANGELOG="$(cat notes.md)"
-          ./gradlew :paper:publishAllPublicationsToHangar :paper:syncAllPagesToHangar \
+          ./gradlew :paper:publishAllPublicationsToHangar \
             -PreleaseVersion=${{ steps.meta.outputs.version }} \
             -PhangarJar=${{ steps.meta.outputs.jar }}
+
+      - name: Update the project page on Hangar
+        env:
+          HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
+          HANGAR_PROJECT: ${{ vars.HANGAR_PROJECT || 'Doorman' }}
+        run: scripts/hangar-sync-page.sh
