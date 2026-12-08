@@ -40,7 +40,7 @@ New players get a code when they try to join, apply on your Discord server, and 
 4. Fill in `discord.token`, `discord.guild-id` and `discord.review-channel-id` in `plugins/Doorman/config.yml`.
 5. Restart. Done.
 
-The full guide with screenshots of every step is in the [README on GitHub](https://github.com/Nicompter/doorman#installation).
+The full step-by-step guide is in the [README on GitHub](https://github.com/Nicompter/doorman#installation).
 
 ## Commands
 
