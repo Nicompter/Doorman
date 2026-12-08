@@ -14,7 +14,7 @@ Copy these into the project settings on Modrinth.
 | License | MIT |
 | Source code | https://github.com/Nicompter/doorman |
 | Issue tracker | https://github.com/Nicompter/doorman/issues |
-| Icon | `assets/icon.png` (512 × 512) |
+| Icon | `assets/icon-square.png` (512 × 512, square: Modrinth rounds the corners itself) |
 
 ## Version upload
 
