@@ -68,6 +68,15 @@ Doorman sends anonymous usage statistics to [bStats](https://bstats.org/plugin/b
 
 The plugin jar is in `paper/build/libs/`. Needs JDK 25.
 
+## Releasing
+
+1. Write the changes into a new GitHub release with a tag like `v0.2.0`. Mark it as a pre-release for a beta.
+2. Publish it. The **Release** workflow builds the plugin, attaches the jar to the release and uploads it to Modrinth with the release notes as changelog. It also updates the Modrinth description from `docs/modrinth/description.md`.
+
+The workflow needs the repository secret `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). If the Modrinth project's slug is not `doorman`, set it as the repository variable `MODRINTH_PROJECT`.
+
+To check the upload without sending anything: `MODRINTH_TOKEN=x ./gradlew :paper:modrinth -PreleaseVersion=0.1.0 -PmodrinthDebug=true`
+
 ## Project layout
 
 | Module | Contents |

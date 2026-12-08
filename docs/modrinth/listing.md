@@ -18,12 +18,14 @@ Copy these into the project settings on Modrinth.
 
 ## Version upload
 
+New versions are uploaded automatically by `.github/workflows/release.yml` when a GitHub release is published. The fields below are what it sends.
+
 | Field | Value |
 |---|---|
-| File | `Doorman-Paper-<version>.jar` from the GitHub Actions build |
+| File | `Doorman-Paper-<version>.jar`, built by the release workflow |
 | Version number | `0.1.0` |
 | Version title | Doorman 0.1.0 |
-| Release channel | Beta |
+| Release channel | Release, or Beta for a GitHub pre-release |
 | Loaders | Paper, Purpur, Folia |
 | Game versions | 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
 | Dependencies | none |

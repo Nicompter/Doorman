@@ -9,6 +9,7 @@ gson = "2.15.0"
 junit = "5.14.5"
 bstats = "3.2.1"
 shadow = "9.6.1"
+minotaur = "2.10.0"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
@@ -25,3 +26,4 @@ bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }

@@ -1,0 +1,54 @@
+name: Release
+
+# Publish a GitHub release with a tag like v0.1.0 and this workflow builds the
+# plugin, attaches the jar to the release and uploads it to Modrinth.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Read the version from the tag
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]]; then
+            echo "Tag '$TAG' is not a version like v1.2.3" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test
+        run: ./gradlew build -PreleaseVersion=${{ steps.version.outputs.version }}
+
+      - name: Attach the jar to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" paper/build/libs/Doorman-Paper-*.jar --clobber
+
+      - name: Upload to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          # Set a repository variable MODRINTH_PROJECT if the Modrinth slug or id is not "doorman".
+          MODRINTH_PROJECT: ${{ vars.MODRINTH_PROJECT || 'doorman' }}
+          # GitHub pre-releases become beta versions on Modrinth.
+          MODRINTH_VERSION_TYPE: ${{ github.event.release.prerelease && 'beta' || 'release' }}
+          MODRINTH_CHANGELOG: ${{ github.event.release.body }}
+        run: ./gradlew :paper:modrinth :paper:modrinthSyncBody -PreleaseVersion=${{ steps.version.outputs.version }}

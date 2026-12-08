@@ -1,11 +1,13 @@
 plugins {
     `java-library`
     alias(libs.plugins.shadow) apply false
+    alias(libs.plugins.minotaur) apply false
 }
 
 allprojects {
     group = "io.github.nicompter.doorman"
-    version = "0.1.0-SNAPSHOT"
+    // Release builds pass -PreleaseVersion=1.2.3 (taken from the Git tag by the release workflow).
+    version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
 }
 
 subprojects {
