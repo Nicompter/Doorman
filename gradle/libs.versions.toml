@@ -10,6 +10,7 @@ junit = "5.14.5"
 bstats = "3.2.1"
 shadow = "9.6.1"
 minotaur = "2.10.0"
+hangar = "0.1.4"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
@@ -27,3 +28,4 @@ bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+hangar = { id = "io.papermc.hangar-publish-plugin", version.ref = "hangar" }

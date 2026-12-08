@@ -4,7 +4,7 @@
 
 **A Discord-powered whitelist for Paper and Folia.** Players who are not on the list get a short code when they try to join, apply with `/apply <code>` on your Discord server, and a moderator lets them in with one click.
 
-> Status: beta. Download on [Modrinth](https://modrinth.com/project/doorman-nicompter) or from the [GitHub releases](https://github.com/Nicompter/doorman/releases).
+> Status: beta. Download on [Modrinth](https://modrinth.com/project/doorman-nicompter), [Hangar](https://hangar.papermc.io/Nicompter/Doorman) or from the [GitHub releases](https://github.com/Nicompter/doorman/releases).
 
 ## How it works
 
@@ -73,9 +73,9 @@ The plugin jar is in `paper/build/libs/`. Needs JDK 25.
 1. Add a section `## 0.2.0` with the changes to `CHANGELOG.md` and commit it.
 2. Push a tag: `git tag v0.2.0 && git push origin v0.2.0`
 
-The **Release** workflow then builds the plugin, creates the GitHub release with the notes from `CHANGELOG.md`, attaches the jar and uploads it to Modrinth with the same notes as changelog. It also updates the Modrinth description from `docs/modrinth/description.md`. Versions below 1.0.0 and versions with a suffix such as `1.2.0-beta.1` are published as beta. Publishing a GitHub release by hand works too: then its text is the changelog.
+The **Release** workflow then builds the plugin, creates the GitHub release with the notes from `CHANGELOG.md`, attaches the jar and uploads it to Modrinth and Hangar with the same notes as changelog. It also updates the project description on both from `docs/modrinth/description.md`. Versions below 1.0.0 and versions with a suffix such as `1.2.0-beta.1` are published as beta (the *Snapshot* channel on Hangar). Publishing a GitHub release by hand works too: then its text is the changelog.
 
-The workflow needs the repository secret `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). The Modrinth project is [doorman-nicompter](https://modrinth.com/project/doorman-nicompter); to upload to another one, set the repository variable `MODRINTH_PROJECT`.
+The workflow needs the repository secrets `HANGAR_API_TOKEN` (a Hangar API key with *create_version* and *edit_page*) for [Hangar](https://hangar.papermc.io/Nicompter/Doorman) and `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). The Modrinth project is [doorman-nicompter](https://modrinth.com/project/doorman-nicompter); to upload to another one, set the repository variable `MODRINTH_PROJECT`.
 
 To check the upload without sending anything: `MODRINTH_TOKEN=x ./gradlew :paper:modrinth -PreleaseVersion=0.1.0 -PmodrinthDebug=true`
 

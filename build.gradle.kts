@@ -2,6 +2,7 @@ plugins {
     `java-library`
     alias(libs.plugins.shadow) apply false
     alias(libs.plugins.minotaur) apply false
+    alias(libs.plugins.hangar) apply false
 }
 
 allprojects {

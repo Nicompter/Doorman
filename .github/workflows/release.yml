@@ -113,3 +113,13 @@ jobs:
         run: |
           export MODRINTH_CHANGELOG="$(cat notes.md)"
           ./gradlew :paper:modrinth :paper:modrinthSyncBody -PreleaseVersion=${{ steps.meta.outputs.version }}
+
+      - name: Upload to Hangar
+        env:
+          HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
+          # Set a repository variable HANGAR_PROJECT to upload to another Hangar project.
+          HANGAR_PROJECT: ${{ vars.HANGAR_PROJECT || 'Doorman' }}
+          HANGAR_CHANNEL: ${{ steps.meta.outputs.channel == 'beta' && 'Snapshot' || 'Release' }}
+        run: |
+          export MODRINTH_CHANGELOG="$(cat notes.md)"
+          ./gradlew :paper:publishAllPublicationsToHangar :paper:syncAllPagesToHangar -PreleaseVersion=${{ steps.meta.outputs.version }}
