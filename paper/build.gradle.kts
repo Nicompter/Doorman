@@ -50,7 +50,7 @@ tasks.build {
 // Run by .github/workflows/release.yml when a GitHub release is published.
 modrinth {
     token.set(providers.environmentVariable("MODRINTH_TOKEN"))
-    projectId.set(providers.environmentVariable("MODRINTH_PROJECT").orElse("doorman"))
+    projectId.set(providers.environmentVariable("MODRINTH_PROJECT").orElse("doorman-nicompter"))
     versionNumber.set(project.version.toString())
     versionName.set("Doorman ${project.version}")
     versionType.set(providers.environmentVariable("MODRINTH_VERSION_TYPE").orElse("release"))

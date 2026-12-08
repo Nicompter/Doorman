@@ -46,8 +46,8 @@ jobs:
       - name: Upload to Modrinth
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          # Set a repository variable MODRINTH_PROJECT if the Modrinth slug or id is not "doorman".
-          MODRINTH_PROJECT: ${{ vars.MODRINTH_PROJECT || 'doorman' }}
+          # Set a repository variable MODRINTH_PROJECT to upload to another Modrinth project.
+          MODRINTH_PROJECT: ${{ vars.MODRINTH_PROJECT || 'doorman-nicompter' }}
           # GitHub pre-releases become beta versions on Modrinth.
           MODRINTH_VERSION_TYPE: ${{ github.event.release.prerelease && 'beta' || 'release' }}
           MODRINTH_CHANGELOG: ${{ github.event.release.body }}

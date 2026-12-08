@@ -4,7 +4,7 @@
 
 **A Discord-powered whitelist for Paper and Folia.** Players who are not on the list get a short code when they try to join, apply with `/apply <code>` on your Discord server, and a moderator lets them in with one click.
 
-> Status: early development (version 0.1). Not released on Modrinth yet.
+> Status: beta. Download on [Modrinth](https://modrinth.com/project/doorman-nicompter) or from the [GitHub releases](https://github.com/Nicompter/doorman/releases).
 
 ## How it works
 
@@ -73,7 +73,7 @@ The plugin jar is in `paper/build/libs/`. Needs JDK 25.
 1. Write the changes into a new GitHub release with a tag like `v0.2.0`. Mark it as a pre-release for a beta.
 2. Publish it. The **Release** workflow builds the plugin, attaches the jar to the release and uploads it to Modrinth with the release notes as changelog. It also updates the Modrinth description from `docs/modrinth/description.md`.
 
-The workflow needs the repository secret `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). If the Modrinth project's slug is not `doorman`, set it as the repository variable `MODRINTH_PROJECT`.
+The workflow needs the repository secret `MODRINTH_TOKEN` (a Modrinth personal access token with the *Create versions* and *Write projects* scopes). The Modrinth project is [doorman-nicompter](https://modrinth.com/project/doorman-nicompter); to upload to another one, set the repository variable `MODRINTH_PROJECT`.
 
 To check the upload without sending anything: `MODRINTH_TOKEN=x ./gradlew :paper:modrinth -PreleaseVersion=0.1.0 -PmodrinthDebug=true`
 

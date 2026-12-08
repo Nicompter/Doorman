@@ -5,7 +5,7 @@ Copy these into the project settings on Modrinth.
 | Field | Value |
 |---|---|
 | Name | Doorman |
-| URL slug | `doorman` |
+| URL slug | `doorman-nicompter` |
 | Project type | Plugin |
 | Summary (max 256 characters) | A Discord-powered whitelist. New players get a code when they try to join, apply with /apply on your Discord server, and your moderators let them in with one click. |
 | Primary category | Management |
